@@ -1,5 +1,7 @@
 # Tierkeep
 
+[![CI](https://github.com/elitd123/Tierkeep/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/elitd123/Tierkeep/actions/workflows/ci.yml)
+
 **Remember a project decision once and find it again in the terminal or your coding agent.** Tierkeep stores notes in local SQLite databases. You choose which projects can find each note.
 
 | Scope | Example | Where it appears |
