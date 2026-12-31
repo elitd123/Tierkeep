@@ -168,6 +168,15 @@ test("the preload checks both sides of temporary directory links", () => {
   }
 });
 
+test("fixture Git can initialize with an empty regular global config", () => {
+  const config = process.env.GIT_CONFIG_GLOBAL;
+  if (!config) throw new Error("Missing isolated Git config");
+  expect(statSync(config).isFile()).toBe(true);
+  expect(git("config", "--global", "--list").length).toBe(0);
+  git("init", "-q");
+  expect(git("config", "--get", "core.fsmonitor")).toBe("false");
+});
+
 test("the preload keeps inherited Git settings away from fixture writes", () => {
   const external = path.join(repo, "external");
   git("init", "-q", external);

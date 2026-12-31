@@ -1,5 +1,6 @@
 import { realpathSync } from "node:fs";
-import { devNull, tmpdir } from "node:os";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { findGitRoot, findRootDir } from "../src/core/root";
 
 // Tree writes and Git ignore updates can walk above a fixture. Check both
@@ -22,7 +23,8 @@ for (const key of Object.keys(process.env)) {
   if (/^GIT_/i.test(key)) delete process.env[key];
 }
 process.env.GIT_CONFIG_NOSYSTEM = "1";
-process.env.GIT_CONFIG_GLOBAL = devNull;
+// Git for Windows can reject the native null device as a config path.
+process.env.GIT_CONFIG_GLOBAL = path.join(import.meta.dir, "empty.gitconfig");
 process.env.GIT_CONFIG_COUNT = "1";
 process.env.GIT_CONFIG_KEY_0 = "core.fsmonitor";
 process.env.GIT_CONFIG_VALUE_0 = "false";
