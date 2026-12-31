@@ -4,6 +4,8 @@
 
 **Remember a project decision once and find it again in the terminal or your coding agent.** Tierkeep stores notes in local SQLite databases. You choose which projects can find each note.
 
+[Install with your agent](#install-with-your-agent) · [Install manually](#install-from-source)
+
 | Scope | Example | Where it appears |
 | --- | --- | --- |
 | `repo` | “Run the billing tests with Bun.” | This project |
@@ -13,6 +15,24 @@
 Reads start in the current project, continue through initialized parents, and finish in the user store. Each write goes to one store. Search uses SQLite FTS5 with BM25 ranking and time decay. You can use the CLI offline without a background service, a model, or a cloud account.
 
 ![Tierkeep dashboard overview with sample memory counts, scope distribution and recent captures](docs/screenshots/view-overview.png)
+
+## Install with your agent
+
+Open the project you want Tierkeep to remember, then paste this prompt into your coding agent. It creates a local `.tierkeep/` store and updates the selected agent's global instructions and MCP configuration.
+
+```text
+Set up Tierkeep for the project I have open and connect it to this agent.
+
+1. Check `tierkeep --version`. If Tierkeep is missing, check for Git and Bun,
+   clone https://github.com/elitd123/Tierkeep.git outside my project, and run
+   `bun --no-env-file scripts/install.ts` in the clone. Make sure `tierkeep`
+   is on PATH.
+2. Return to my original project root and run `tierkeep init`.
+3. Run `tierkeep adopt <name>` for this agent only. Replace <name> with
+   codex, claude, pi, vibe, or devin. Never omit the name. Ask me if unsure.
+4. Run `tierkeep doctor` and check this agent's MCP list for Tierkeep.
+   Tell me what changed and whether I need to restart or finish any steps.
+```
 
 ## Install from source
 
